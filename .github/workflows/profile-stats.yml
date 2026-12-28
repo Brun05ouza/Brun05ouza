@@ -10,6 +10,7 @@ on:
       - 'aura/**'
       - 'profile.json'
       - 'readme.source.md'
+      - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/profile-stats.yml'
 
