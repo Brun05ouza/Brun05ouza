@@ -1,3 +1,6 @@
 __pycache__/
 .preview/
 .venv/
+
+node_modules/
+.claude/

@@ -1,4 +1,4 @@
-name: Update profile statistics
+name: Update profile README
 
 on:
   schedule:
@@ -7,8 +7,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/**'
+      - 'aura/**'
       - 'profile.json'
+      - 'readme.source.md'
+      - 'package-lock.json'
       - '.github/workflows/profile-stats.yml'
 
 permissions:
@@ -25,25 +27,25 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - name: Generate original assets
-        run: python scripts/generate-assets.py
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
       - name: Fetch real statistics
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/update-stats.py
-      - name: Validate assets and links
-        run: python scripts/validate.py
-      - name: Commit updated statistics
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run stats
+      - run: npm run build
+      - run: npm test
+      - name: Commit updated README
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/github-data.json assets/github-stats.svg assets/github-stats-mobile.svg
+          git add README.md .github/assets aura/github-data.json
           if git diff --cached --quiet; then
-            echo 'Statistics are already current.'
+            echo 'README is already current.'
             exit 0
           fi
-          git commit -m 'chore: update GitHub exploration log'
+          git commit -m 'chore: update profile README'
           git push

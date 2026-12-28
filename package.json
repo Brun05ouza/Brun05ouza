@@ -1,0 +1,19 @@
+{
+  "name": "brun05ouza-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node aura/build.mjs",
+    "preview": "node aura/preview.mjs",
+    "stats": "node aura/stats.mjs",
+    "test": "node --test aura/"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "5.3.2",
+    "@fontsource/instrument-sans": "5.3.1",
+    "readme-aura": "1.0.20"
+  },
+  "devDependencies": {
+    "micromark": "4.0.3"
+  }
+}
